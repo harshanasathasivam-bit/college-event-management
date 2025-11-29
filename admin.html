@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Panel - Manage College Events">
+    <title>Admin Panel - College Events</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">College Events Admin</div>
+            <nav>
+                <a href="index.html">View Events</a>
+                <a href="admin.html">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <button class="btn btn-secondary" onclick="openEventModal()">+ Create New Event</button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalEvents">0</div>
+                <div class="stat-label">Total Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalRegistrations">0</div>
+                <div class="stat-label">Total Registrations</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="upcomingEvents">0</div>
+                <div class="stat-label">Upcoming Events</div>
+            </div>
+        </div>
+
+        <!-- Events Management -->
+        <div class="section-header">
+            <h2>Manage Events</h2>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Venue</th>
+                        <th>Category</th>
+                        <th>Registrations</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="eventsTableBody">
+                    <!-- Events will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Registrations Management -->
+        <div class="section-header" style="margin-top: 3rem;">
+            <h2>Recent Registrations</h2>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Event</th>
+                        <th>Department</th>
+                        <th>Registration Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsTableBody">
+                    <!-- Registrations will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEventModal()">&times;</button>
+            <h2 id="modalTitle" style="margin-bottom: 1.5rem;">Create New Event</h2>
+
+            <div id="eventAlertContainer"></div>
+
+            <form id="eventForm">
+                <input type="hidden" id="eventIdInput" name="id">
+
+                <div class="form-group">
+                    <label for="eventTitle">Event Title *</label>
+                    <input type="text" id="eventTitle" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDescription">Description *</label>
+                    <textarea id="eventDescription" name="description" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate">Date *</label>
+                    <input type="date" id="eventDate" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventTime">Time *</label>
+                    <input type="time" id="eventTime" name="time" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventVenue">Venue *</label>
+                    <input type="text" id="eventVenue" name="venue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventCategory">Category *</label>
+                    <select id="eventCategory" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventMaxParticipants">Max Participants *</label>
+                    <input type="number" id="eventMaxParticipants" name="max_participants" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventImageUrl">Image URL</label>
+                    <input type="url" id="eventImageUrl" name="image_url" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%;">
+                    Save Event
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/mock-data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

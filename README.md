@@ -12,7 +12,7 @@ A modern, responsive web application for managing college events and student reg
 
 ## 🚀 Live Demo
 
-**[View Live Demo](https://YOUR-USERNAME.github.io/college-event-management/public/)**
+**[View Live Demo](https://harshanasathasivam-bit.github.io/college-event-management/)**
 
 ## 📸 Screenshots
 

@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="College Event Registration System - Register for upcoming college events">
-    <title>College Event Registration</title>
+    <meta name="description" content="CampusConnect - Discover, register, and participate in exciting college events, hackathons, and workshops.">
+    <title>CampusConnect - College Event Management System</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,92 +13,286 @@
 </head>
 
 <body>
+    <!-- Navbar -->
     <header>
         <div class="header-content">
-            <div class="logo">College Events</div>
-            <nav>
-                <a href="index.html">Events</a>
-                <a href="admin.html">Admin Panel</a>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>CampusConnect</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html" class="active">Home</a>
+                <a href="events.html">Events</a>
+                <a href="#about">About</a>
+                <a href="student-login.html" class="nav-cta">Student Login</a>
             </nav>
         </div>
     </header>
 
-    <section class="hero">
-        <h1>Discover Amazing Events</h1>
-        <p>Join exciting college events and make unforgettable memories</p>
-    </section>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-badge">
+                <span>✨</span> The Ultimate Campus Event Hub
+            </div>
+            <h1>Discover. Participate. Create Memories.</h1>
+            <p>Your one-stop platform to discover, register, and participate in exciting college events.</p>
+            <div class="hero-actions">
+                <a href="events.html" class="btn btn-lg">Explore Events 🚀</a>
+                <a href="#portals" class="btn btn-lg btn-outline">Get Started ↓</a>
+            </div>
+        </section>
 
-    <div class="container">
-        <div class="section-header">
-            <h2>Upcoming Events</h2>
-            <p>Browse and register for events happening at our college</p>
+        <!-- Portal Selection Section (Step 3) -->
+        <section class="portals-section container" id="portals">
+            <div class="section-header">
+                <span class="section-badge">Access Portals</span>
+                <h2>Choose Your Portal</h2>
+                <p>Select your role to access customized dashboards, events, and registration features.</p>
+            </div>
+
+            <div class="portals-grid">
+                <!-- Student Portal Card -->
+                <div class="portal-card">
+                    <div>
+                        <div class="portal-icon-wrapper">🎓</div>
+                        <h3 class="portal-title">Student Portal 🎓</h3>
+                        <p class="portal-description">
+                            Discover upcoming events, register for competitions and workshops, and manage your event registrations.
+                        </p>
+                    </div>
+                    <div class="portal-buttons">
+                        <div class="portal-buttons-row">
+                            <a href="student-login.html" class="btn" style="flex: 1;">Student Login</a>
+                            <a href="student-register.html" class="btn btn-outline" style="flex: 1;">Student Register</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Portal Card -->
+                <div class="portal-card admin-card">
+                    <div>
+                        <div class="portal-icon-wrapper">🛠️</div>
+                        <h3 class="portal-title">Admin Portal 🛠️</h3>
+                        <p class="portal-description">
+                            Create and manage college events, monitor registrations, and manage student participation.
+                        </p>
+                    </div>
+                    <div class="portal-buttons">
+                        <div class="portal-buttons-row">
+                            <a href="admin-login.html" class="btn btn-secondary" style="flex: 1;">Admin Login</a>
+                            <a href="admin-register.html" class="btn btn-outline" style="flex: 1;">Admin Register</a>
+                        </div>
+                        <div class="portal-notice">
+                            <span>🔒</span> Authorized faculty & administrators
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section (Step 11) -->
+        <section class="features-section container">
+            <div class="section-header">
+                <span class="section-badge">Platform Highlights</span>
+                <h2>Everything You Need for College Events</h2>
+                <p>Designed to make campus event discovery and organization seamless for everyone.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Discover Events</h3>
+                    <p class="feature-description">Find upcoming college events easily with live search and category filters.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Easy Registration</h3>
+                    <p class="feature-description">Register for events in just a few clicks with instant seat reservation.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3 class="feature-title">Event Management</h3>
+                    <p class="feature-description">Admins can create, edit, delete, and monitor event details in real-time.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Track Participation</h3>
+                    <p class="feature-description">Students can manage their registrations and view all event updates in one dashboard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events Preview (Step 12) -->
+        <section class="container">
+            <div class="section-header">
+                <span class="section-badge">What's Happening Next</span>
+                <h2>Upcoming Events</h2>
+                <p>Check out some of our featured events and secure your spot today.</p>
+            </div>
+
+            <div id="homeEventsContainer" class="events-grid">
+                <!-- Preview cards loaded dynamically by JS -->
+            </div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <a href="events.html" class="btn btn-lg btn-outline">View All Events →</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="container" id="about" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-2xl);">
+            <div class="info-card" style="padding: 3rem 2rem; text-align: center; max-width: 900px; margin: 0 auto;">
+                <span class="section-badge">About CampusConnect</span>
+                <h2 style="font-size: 2rem; margin: 0.8rem 0 1rem;">Connecting Campus Communities Through Events</h2>
+                <p style="color: var(--text-secondary); line-height: 1.7; max-width: 750px; margin: 0 auto 1.5rem;">
+                    CampusConnect is the premier event management portal built for students, faculty coordinators, and club leads. From technical hackathons and cultural galas to varsity sports meets and guest lectures, our mission is to empower student engagement and community collaboration.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary-light);">50+</div>
+                        <div style="color: var(--text-muted); font-size: 0.88rem;">Annual Events</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--secondary);">3,000+</div>
+                        <div style="color: var(--text-muted); font-size: 0.88rem;">Active Students</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--accent);">100%</div>
+                        <div style="color: var(--text-muted); font-size: 0.88rem;">Digital Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Step 16) -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.75rem;">
+                    Stay updated with upcoming college festivals, competitions, and announcements.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
         </div>
 
-        <div id="eventsContainer" class="events-grid">
-            <!-- Events will be loaded here dynamically -->
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
         </div>
-    </div>
+    </footer>
 
-    <!-- Registration Modal -->
-    <div id="registrationModal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeRegistrationModal()">&times;</button>
-            <h2 style="margin-bottom: 1.5rem;">Register for Event</h2>
-
-            <div id="alertContainer"></div>
-
-            <form id="registrationForm">
-                <input type="hidden" id="eventId" name="event_id">
-
-                <div class="form-group">
-                    <label for="studentName">Full Name *</label>
-                    <input type="text" id="studentName" name="student_name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number *</label>
-                    <input type="tel" id="phone" name="phone" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="department">Department *</label>
-                    <select id="department" name="department" required>
-                        <option value="">Select Department</option>
-                        <option value="Computer Science">Computer Science</option>
-                        <option value="Information Technology">Information Technology</option>
-                        <option value="Electronics">Electronics</option>
-                        <option value="Mechanical">Mechanical</option>
-                        <option value="Civil">Civil</option>
-                        <option value="Electrical">Electrical</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="year">Year *</label>
-                    <select id="year" name="year" required>
-                        <option value="">Select Year</option>
-                        <option value="1st Year">1st Year</option>
-                        <option value="2nd Year">2nd Year</option>
-                        <option value="3rd Year">3rd Year</option>
-                        <option value="4th Year">4th Year</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn btn-secondary" style="width: 100%;">
-                    Complete Registration
-                </button>
-            </form>
-        </div>
-    </div>
-
+    <!-- Scripts -->
     <script src="js/mock-data.js"></script>
-    <script src="js/main.js"></script>
+    <script>
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        if (mobileMenuBtn && mainNav) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+        }
+
+        // Render Home Upcoming Events Preview
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('homeEventsContainer');
+            if (container && window.eventManager) {
+                const events = window.eventManager.getUpcomingEvents(3);
+                if (events && events.length > 0) {
+                    container.innerHTML = events.map(event => {
+                        const registrations = window.eventManager.getEventRegistrations(event.id);
+                        const spotsLeft = event.max_participants - registrations.length;
+                        return `
+                            <div class="event-card">
+                                <div class="event-image-wrapper">
+                                    <img src="${event.image_url}" alt="${event.title}" class="event-image" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'">
+                                    <span class="event-badge-overlay">${event.category}</span>
+                                </div>
+                                <div class="event-content">
+                                    <h3 class="event-title">${event.title}</h3>
+                                    <p class="event-description">${event.description}</p>
+                                    <div class="event-details">
+                                        <div class="event-detail">
+                                            <span class="event-detail-icon">📅</span>
+                                            <span>${formatDisplayDate(event.date)}</span>
+                                        </div>
+                                        <div class="event-detail">
+                                            <span class="event-detail-icon">📍</span>
+                                            <span>${event.venue}</span>
+                                        </div>
+                                        <div class="event-detail">
+                                            <span class="event-detail-icon">👥</span>
+                                            <span class="capacity-pill ${spotsLeft <= 0 ? 'full' : spotsLeft < 20 ? 'low' : ''}">
+                                                ${spotsLeft <= 0 ? 'Event Full' : `${spotsLeft} spots available`}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="event-card-actions">
+                                        <a href="event-details.html?id=${event.id}" class="btn btn-outline">View Details</a>
+                                        <button class="btn" onclick="handleHomeRegister(${event.id}, '${event.title.replace(/'/g, "\\'")}')">Register</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        });
+
+        function handleHomeRegister(eventId, eventTitle) {
+            if (!window.eventManager) return;
+            const currentStudent = window.eventManager.getCurrentStudent();
+            if (!currentStudent) {
+                sessionStorage.setItem('pendingEventId', eventId);
+                sessionStorage.setItem('pendingEventTitle', eventTitle);
+                window.location.href = `student-login.html?redirect=events.html&eventId=${eventId}`;
+            } else {
+                window.location.href = `events.html?openModal=${eventId}`;
+            }
+        }
+    </script>
 </body>
 
 </html>

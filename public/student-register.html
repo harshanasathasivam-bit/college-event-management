@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your Student Account on CampusConnect to register for college events, hackathons, and symposiums.">
+    <title>Student Registration - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>CampusConnect</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="index.html#about">About</a>
+                <a href="student-login.html" class="nav-cta">Student Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card" style="max-width: 540px;">
+            <div class="auth-header">
+                <span class="auth-icon">📝</span>
+                <h1>Create Student Account 🎓</h1>
+                <p>Register once to unlock seamless event registrations across campus.</p>
+            </div>
+
+            <div id="registerAlert"></div>
+
+            <form id="studentRegisterForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="name" placeholder="e.g. Alex Morgan" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">College Email Address *</label>
+                    <input type="email" id="regEmail" name="email" placeholder="e.g. alex.morgan@college.edu" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year of Study *</label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPassword">Password *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="regPassword" name="password" placeholder="Min. 6 chars" minlength="6" required>
+                            <button type="button" class="password-toggle-btn" id="toggleRegPasswordBtn">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" minlength="6" required>
+                            <button type="button" class="password-toggle-btn" id="toggleConfirmPasswordBtn">👁️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 1.05rem; margin-top: 0.5rem;">
+                    Create Account 🚀
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="student-login.html" class="auth-link"><strong>Login</strong></a>
+                <div style="margin-top: 0.85rem;">
+                    <a href="index.html" class="back-home-link">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/mock-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+            }
+
+            // Show/Hide Password Toggles
+            setupPasswordToggle('toggleRegPasswordBtn', 'regPassword');
+            setupPasswordToggle('toggleConfirmPasswordBtn', 'confirmPassword');
+        });
+
+        function setupPasswordToggle(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            if (btn && input) {
+                btn.addEventListener('click', () => {
+                    const isPassword = input.type === 'password';
+                    input.type = isPassword ? 'text' : 'password';
+                    btn.textContent = isPassword ? '🙈' : '👁️';
+                });
+            }
+        }
+
+        // Handle Registration
+        document.getElementById('studentRegisterForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const department = document.getElementById('department').value;
+            const year = document.getElementById('year').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const alertBox = document.getElementById('registerAlert');
+
+            if (password !== confirmPassword) {
+                alertBox.innerHTML = `
+                    <div class="alert alert-error">
+                        <span>✕</span>
+                        <span>Passwords do not match. Please re-enter carefully.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                const newStudent = window.eventManager.registerStudent({
+                    name,
+                    email,
+                    department,
+                    year,
+                    password
+                });
+
+                alertBox.innerHTML = `
+                    <div class="alert alert-success">
+                        <span>✓</span>
+                        <span>Account created successfully! Redirecting to your dashboard...</span>
+                    </div>
+                `;
+
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirectUrl = urlParams.get('redirect');
+                const destination = redirectUrl ? decodeURIComponent(redirectUrl) : 'student-dashboard.html';
+
+                setTimeout(() => {
+                    window.location.href = destination;
+                }, 1200);
+            } catch (error) {
+                alertBox.innerHTML = `
+                    <div class="alert alert-error">
+                        <span>✕</span>
+                        <span>${error.message || 'Registration failed.'}</span>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

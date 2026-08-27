@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Admin Panel - Manage College Events">
-    <title>Admin Panel - College Events</title>
+    <meta name="description" content="Admin Dashboard - Manage college events, registrations, and participants on CampusConnect.">
+    <title>Admin Dashboard - CampusConnect</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,151 +13,302 @@
 </head>
 
 <body>
+    <!-- Navbar -->
     <header>
         <div class="header-content">
-            <div class="logo">College Events Admin</div>
-            <nav>
-                <a href="index.html">View Events</a>
-                <a href="admin.html">Dashboard</a>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🛠️</span>
+                <span>CampusConnect Admin</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">View Site</a>
+                <a href="events.html">Events Catalog</a>
+                <a href="admin-dashboard.html" class="active">Admin Dashboard</a>
+                <button class="btn btn-small btn-outline" onclick="adminLogout()" style="margin-left: 0.5rem;">
+                    Sign Out 🚪
+                </button>
             </nav>
         </div>
     </header>
 
-    <div class="container">
-        <div class="admin-header">
-            <h1>Admin Dashboard</h1>
-            <button class="btn btn-secondary" onclick="openEventModal()">+ Create New Event</button>
+    <main class="container" style="padding-top: 1.5rem;">
+        <!-- Admin Dashboard Header -->
+        <div class="dashboard-hero" style="border-color: rgba(236, 72, 153, 0.3);">
+            <div class="dashboard-user-info">
+                <h1>Admin Dashboard 🛠️</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Manage all campus events, monitor attendee rosters, and oversee registrations.</p>
+                <div class="user-badges">
+                    <span class="user-badge" style="background: rgba(236, 72, 153, 0.15); border-color: rgba(236, 72, 153, 0.3); color: #f472b6;">
+                        Super Administrator
+                    </span>
+                    <span class="user-badge">admin@college.edu</span>
+                </div>
+            </div>
+            <div>
+                <button class="btn btn-secondary btn-lg" onclick="openEventModal()">
+                    + Add New Event
+                </button>
+            </div>
         </div>
 
-        <!-- Statistics -->
+        <!-- Statistics Grid (Step 10) -->
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-value" id="totalEvents">0</div>
                 <div class="stat-label">Total Events</div>
             </div>
             <div class="stat-card">
+                <div class="stat-value" id="totalStudents">0</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
                 <div class="stat-value" id="totalRegistrations">0</div>
                 <div class="stat-label">Total Registrations</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value" id="upcomingEvents">0</div>
-                <div class="stat-label">Upcoming Events</div>
+        </div>
+
+        <!-- Events Management Section -->
+        <div style="margin-bottom: var(--spacing-2xl);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: var(--spacing-md);">
+                <div>
+                    <h2 style="font-size: 1.6rem; font-weight: 700;">Event Management</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Create, update, or inspect attendees for each college event.</p>
+                </div>
+                <div style="max-width: 320px; width: 100%;">
+                    <input type="text" id="adminEventSearch" class="form-group" placeholder="Filter events..." style="margin-bottom: 0; padding: 0.65rem 1rem;">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event Title</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+                            <th>Category</th>
+                            <th>Registrations</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody">
+                        <!-- Events loaded by JS -->
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <!-- Events Management -->
-        <div class="section-header">
-            <h2>Manage Events</h2>
-        </div>
+        <!-- Recent Registrations Section -->
+        <div style="margin-bottom: var(--spacing-2xl);">
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-md);">
+                <h2 style="font-size: 1.6rem; font-weight: 700;">Recent Registrations</h2>
+                <p style="color: var(--text-secondary); font-size: 0.95rem;">Real-time stream of student event registrations.</p>
+            </div>
 
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Date</th>
-                        <th>Venue</th>
-                        <th>Category</th>
-                        <th>Registrations</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="eventsTableBody">
-                    <!-- Events will be loaded here -->
-                </tbody>
-            </table>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Event</th>
+                            <th>Department & Year</th>
+                            <th>Registered On</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrationsTableBody">
+                        <!-- Registrations loaded by JS -->
+                    </tbody>
+                </table>
+            </div>
         </div>
+    </main>
 
-        <!-- Registrations Management -->
-        <div class="section-header" style="margin-top: 3rem;">
-            <h2>Recent Registrations</h2>
-        </div>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Student Name</th>
-                        <th>Email</th>
-                        <th>Event</th>
-                        <th>Department</th>
-                        <th>Registration Date</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="registrationsTableBody">
-                    <!-- Registrations will be loaded here -->
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <!-- Event Modal -->
+    <!-- Add / Edit Event Modal -->
     <div id="eventModal" class="modal">
-        <div class="modal-content">
+        <div class="modal-content modal-lg">
             <button class="modal-close" onclick="closeEventModal()">&times;</button>
-            <h2 id="modalTitle" style="margin-bottom: 1.5rem;">Create New Event</h2>
+            <h2 id="modalTitle" style="margin-bottom: 0.5rem; font-size: 1.6rem;">Create New Event</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter event details to publish on the public campus portal.</p>
 
             <div id="eventAlertContainer"></div>
 
             <form id="eventForm">
                 <input type="hidden" id="eventIdInput" name="id">
 
-                <div class="form-group">
-                    <label for="eventTitle">Event Title *</label>
-                    <input type="text" id="eventTitle" name="title" required>
+                <div class="form-row">
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="eventTitle">Event Title *</label>
+                        <input type="text" id="eventTitle" name="title" placeholder="e.g. National Hackathon 2026" required>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="eventDescription">Description *</label>
-                    <textarea id="eventDescription" name="description" required></textarea>
+                    <label for="eventDescription">Full Description *</label>
+                    <textarea id="eventDescription" name="description" placeholder="Describe the objectives, highlights, and overview of the event..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date *</label>
+                        <input type="date" id="eventDate" name="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventTime">Time *</label>
+                        <input type="text" id="eventTime" name="time" placeholder="e.g. 09:30 AM" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventVenue">Venue / Location *</label>
+                        <input type="text" id="eventVenue" name="venue" placeholder="e.g. Main Auditorium" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventCategory">Category *</label>
+                        <select id="eventCategory" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Cultural">Cultural</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Seminar">Seminar</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventMaxParticipants">Max Seat Capacity *</label>
+                        <input type="number" id="eventMaxParticipants" name="max_participants" min="1" placeholder="e.g. 150" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventImageUrl">Banner Image URL</label>
+                        <input type="url" id="eventImageUrl" name="image_url" placeholder="https://images.unsplash.com/...">
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="eventDate">Date *</label>
-                    <input type="date" id="eventDate" name="date" required>
+                    <label for="eventEligibility">Eligibility & Requirements</label>
+                    <input type="text" id="eventEligibility" name="eligibility" placeholder="e.g. Open to all branches and academic years.">
                 </div>
 
                 <div class="form-group">
-                    <label for="eventTime">Time *</label>
-                    <input type="time" id="eventTime" name="time" required>
+                    <label for="eventRules">Guidelines & Rules (Separate with newlines)</label>
+                    <textarea id="eventRules" name="rules" style="min-height: 80px;" placeholder="1. Valid college ID is required.&#10;2. Bring personal laptops."></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="eventVenue">Venue *</label>
-                    <input type="text" id="eventVenue" name="venue" required>
+                    <label for="eventCoordinator">Coordinator Contact Info</label>
+                    <input type="text" id="eventCoordinator" name="coordinator" placeholder="e.g. Prof. Kumar | Student Lead: Sarah (+91 9876543210)">
                 </div>
 
-                <div class="form-group">
-                    <label for="eventCategory">Category *</label>
-                    <select id="eventCategory" name="category" required>
-                        <option value="">Select Category</option>
-                        <option value="Technical">Technical</option>
-                        <option value="Cultural">Cultural</option>
-                        <option value="Sports">Sports</option>
-                        <option value="Workshop">Workshop</option>
-                        <option value="Seminar">Seminar</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventMaxParticipants">Max Participants *</label>
-                    <input type="number" id="eventMaxParticipants" name="max_participants" min="1" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="eventImageUrl">Image URL</label>
-                    <input type="url" id="eventImageUrl" name="image_url" placeholder="https://example.com/image.jpg">
-                </div>
-
-                <button type="submit" class="btn btn-secondary" style="width: 100%;">
-                    Save Event
+                <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 1rem; font-size: 1.05rem;">
+                    Save & Publish Event
                 </button>
             </form>
         </div>
     </div>
 
+    <!-- View Participants Modal -->
+    <div id="participantsModal" class="modal">
+        <div class="modal-content modal-lg">
+            <button class="modal-close" onclick="closeParticipantsModal()">&times;</button>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; padding-right: 2rem;">
+                <div>
+                    <h2 id="participantsModalTitle" style="font-size: 1.5rem; margin-bottom: 0.2rem;">Registered Participants</h2>
+                    <span id="participantsCountBadge" class="status-badge confirmed">0 Enrolled</span>
+                </div>
+                <div>
+                    <button class="btn btn-small btn-accent" onclick="exportParticipantsCSV()">
+                        📥 Export to CSV
+                    </button>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <input type="text" id="participantSearchInput" class="form-group" placeholder="Search attendee by name, email, department..." style="margin-bottom: 0; padding: 0.65rem 1rem;">
+            </div>
+
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Dept & Year</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="participantsModalTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
     <script src="js/mock-data.js"></script>
     <script src="js/admin.js"></script>
 </body>

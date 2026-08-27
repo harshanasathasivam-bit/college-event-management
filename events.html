@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and register for upcoming college events, hackathons, cultural festivals, and workshops.">
+    <title>All Events - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>CampusConnect</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html" class="active">Events</a>
+                <a href="index.html#about">About</a>
+                <a href="student-login.html" class="nav-cta">Student Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Page Header -->
+        <div class="section-header" style="margin-top: 1.5rem;">
+            <span class="section-badge">College Catalog</span>
+            <h2>Explore College Events</h2>
+            <p>Find exciting competitions, technical symposiums, cultural nights, and hands-on workshops.</p>
+        </div>
+
+        <!-- Search & Filter Bar (Step 4) -->
+        <div class="search-filter-bar">
+            <div class="search-box-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="eventSearchInput" class="search-input" placeholder="Search by event title, venue, or keyword...">
+            </div>
+
+            <div class="category-pills" id="categoryFilterContainer">
+                <button class="category-pill active" data-category="All">All Categories</button>
+                <button class="category-pill" data-category="Technical">Technical</button>
+                <button class="category-pill" data-category="Cultural">Cultural</button>
+                <button class="category-pill" data-category="Sports">Sports</button>
+                <button class="category-pill" data-category="Workshop">Workshop</button>
+                <button class="category-pill" data-category="Seminar">Seminar</button>
+            </div>
+        </div>
+
+        <!-- Events Grid Container -->
+        <div id="eventsContainer" class="events-grid">
+            <!-- Events rendered dynamically via main.js -->
+        </div>
+    </main>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegistrationModal()">&times;</button>
+            <h2 id="modalEventTitle" style="margin-bottom: 0.5rem; font-size: 1.5rem;">Register for Event</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Fill out the form below to reserve your spot.</p>
+
+            <div id="alertContainer"></div>
+
+            <form id="registrationForm">
+                <input type="hidden" id="eventId" name="event_id">
+
+                <div class="form-group">
+                    <label for="studentName">Full Name *</label>
+                    <input type="text" id="studentName" name="student_name" placeholder="e.g. Alex Morgan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. alex.morgan@college.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g. +91 9876543210" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year of Study *</label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+                    Confirm & Complete Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.75rem;">
+                    Stay updated with upcoming college festivals, competitions, and announcements.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/mock-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

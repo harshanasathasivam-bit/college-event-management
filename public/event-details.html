@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View comprehensive details, guidelines, rules, and register for college events.">
+    <title>Event Details - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>CampusConnect</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="index.html#about">About</a>
+                <a href="student-login.html" class="nav-cta">Student Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 1.5rem;">
+        <!-- Back Button Breadcrumb -->
+        <div style="margin-bottom: 1.25rem;">
+            <a href="events.html" class="btn btn-outline btn-small">← Back to All Events</a>
+        </div>
+
+        <!-- Event Hero Banner -->
+        <div class="event-details-hero" id="eventHeroBanner">
+            <img id="eventHeroImg" src="" alt="Event Banner" class="event-details-hero-img">
+            <div class="event-details-hero-overlay">
+                <span class="section-badge" id="eventCategoryBadge">Category</span>
+                <h1 id="eventTitle" style="font-size: 2.4rem; font-weight: 800; margin: 0.5rem 0 0.5rem; color: #ffffff;">Loading Event...</h1>
+                <p id="eventShortDesc" style="color: var(--text-secondary); font-size: 1.1rem; max-width: 800px; margin-bottom: 0;"></p>
+            </div>
+        </div>
+
+        <!-- Main Content & Sidebar Grid -->
+        <div class="event-details-grid">
+            <!-- Left Column: Detailed Info, Eligibility, Rules -->
+            <div>
+                <!-- About Event -->
+                <div class="info-card">
+                    <h3><span>📖</span> About This Event</h3>
+                    <p id="eventFullDescription" style="color: var(--text-secondary); line-height: 1.7; font-size: 1rem;"></p>
+                </div>
+
+                <!-- Eligibility Criteria -->
+                <div class="info-card">
+                    <h3><span>🎯</span> Eligibility & Prerequisites</h3>
+                    <p id="eventEligibility" style="color: var(--text-secondary); line-height: 1.7; font-size: 0.98rem;"></p>
+                </div>
+
+                <!-- Rules & Guidelines -->
+                <div class="info-card">
+                    <h3><span>📋</span> Guidelines & Rules</h3>
+                    <ul class="rule-list" id="eventRulesList">
+                        <!-- Rules populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Coordinator Contact -->
+                <div class="info-card">
+                    <h3><span>📞</span> Contact & Coordinators</h3>
+                    <p id="eventCoordinator" style="color: var(--text-secondary); font-size: 0.98rem;"></p>
+                </div>
+            </div>
+
+            <!-- Right Column: Quick Metadata & Register Card -->
+            <div>
+                <div class="meta-sidebar-card">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">
+                        Event Overview
+                    </h3>
+
+                    <div class="meta-item">
+                        <div class="meta-item-icon">📅</div>
+                        <div>
+                            <div class="meta-item-label">Date</div>
+                            <div class="meta-item-value" id="metaDate">--</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-item">
+                        <div class="meta-item-icon">🕐</div>
+                        <div>
+                            <div class="meta-item-label">Time</div>
+                            <div class="meta-item-value" id="metaTime">--</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-item">
+                        <div class="meta-item-icon">📍</div>
+                        <div>
+                            <div class="meta-item-label">Venue</div>
+                            <div class="meta-item-value" id="metaVenue">--</div>
+                        </div>
+                    </div>
+
+                    <div class="meta-item">
+                        <div class="meta-item-icon">👥</div>
+                        <div>
+                            <div class="meta-item-label">Availability</div>
+                            <div class="meta-item-value" id="metaCapacity">--</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <button id="registerBtn" class="btn btn-secondary" style="width: 100%; font-size: 1.05rem;" onclick="openDetailsRegisterModal()">
+                            Register Now 🚀
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 1rem; text-align: center;">
+                        <button class="btn btn-outline btn-small" style="width: 100%;" onclick="shareEvent()">
+                            🔗 Share Event
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Events Section -->
+        <div style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-2xl);">
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-lg);">
+                <h2>More Events You Might Like</h2>
+            </div>
+            <div id="relatedEventsContainer" class="events-grid">
+                <!-- Related events loaded dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeRegistrationModal()">&times;</button>
+            <h2 id="modalEventTitle" style="margin-bottom: 0.5rem; font-size: 1.5rem;">Register for Event</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Fill out the form below to reserve your spot.</p>
+
+            <div id="alertContainer"></div>
+
+            <form id="registrationForm">
+                <input type="hidden" id="eventId" name="event_id">
+
+                <div class="form-group">
+                    <label for="studentName">Full Name *</label>
+                    <input type="text" id="studentName" name="student_name" placeholder="e.g. Alex Morgan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. alex.morgan@college.edu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g. +91 9876543210" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year of Study *</label>
+                        <select id="year" name="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+                    Confirm & Complete Registration
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.75rem;">
+                    Stay updated with upcoming college festivals, competitions, and announcements.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/mock-data.js"></script>
+    <script>
+        let currentEvent = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile navigation toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+            }
+
+            // Get Event ID from URL query parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            let eventId = parseInt(urlParams.get('id'));
+
+            if (!eventId && window.eventManager) {
+                const allEvents = window.eventManager.getAllEvents();
+                if (allEvents.length > 0) {
+                    eventId = allEvents[0].id;
+                }
+            }
+
+            loadEventDetails(eventId);
+
+            // If coming from login for this event, auto open registration modal
+            if (urlParams.get('openModal') === '1' || sessionStorage.getItem('pendingEventId') == eventId) {
+                sessionStorage.removeItem('pendingEventId');
+                sessionStorage.removeItem('pendingEventTitle');
+                if (window.eventManager && window.eventManager.getCurrentStudent()) {
+                    setTimeout(() => {
+                        openDetailsRegisterModal();
+                    }, 350);
+                }
+            }
+        });
+
+        function loadEventDetails(eventId) {
+            if (!window.eventManager) return;
+            const event = window.eventManager.getEvent(eventId);
+
+            if (!event) {
+                document.getElementById('eventTitle').textContent = 'Event Not Found';
+                document.getElementById('eventFullDescription').textContent = 'The event you are looking for does not exist or has been removed.';
+                return;
+            }
+
+            currentEvent = event;
+
+            // Populate Banner
+            const heroImg = document.getElementById('eventHeroImg');
+            heroImg.src = event.image_url;
+            heroImg.onerror = () => { heroImg.src = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'; };
+
+            document.getElementById('eventCategoryBadge').textContent = event.category;
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('eventShortDesc').textContent = event.venue + ' • ' + formatDisplayDate(event.date);
+
+            // Populate Main Info
+            document.getElementById('eventFullDescription').textContent = event.description;
+            document.getElementById('eventEligibility').textContent = event.eligibility || 'Open to all registered college students.';
+            document.getElementById('eventCoordinator').textContent = event.coordinator || 'Faculty and Student Event Committee';
+
+            // Rules
+            const rulesList = document.getElementById('eventRulesList');
+            rulesList.innerHTML = '';
+            const rulesArray = (event.rules || 'Follow standard college code of conduct.\nBring college ID card.').split('\n');
+            rulesArray.forEach(rule => {
+                if (rule.trim()) {
+                    const li = document.createElement('li');
+                    li.textContent = rule.trim();
+                    rulesList.appendChild(li);
+                }
+            });
+
+            // Metadata Sidebar
+            document.getElementById('metaDate').textContent = formatDisplayDate(event.date);
+            document.getElementById('metaTime').textContent = event.time;
+            document.getElementById('metaVenue').textContent = event.venue;
+
+            const registrations = window.eventManager.getEventRegistrations(event.id);
+            const spotsLeft = event.max_participants - registrations.length;
+            const isFull = spotsLeft <= 0;
+
+            const capacityEl = document.getElementById('metaCapacity');
+            capacityEl.innerHTML = isFull 
+                ? '<span style="color: var(--danger);">Event Full</span>' 
+                : `<span style="color: var(--accent);">${spotsLeft} of ${event.max_participants} spots left</span>`;
+
+            const registerBtn = document.getElementById('registerBtn');
+            if (isFull) {
+                registerBtn.textContent = 'Event Full (Sold Out)';
+                registerBtn.disabled = true;
+                registerBtn.classList.remove('btn-secondary');
+                registerBtn.classList.add('btn-outline');
+            } else {
+                registerBtn.textContent = 'Register Now 🚀';
+                registerBtn.disabled = false;
+            }
+
+            // Load Related Events
+            loadRelatedEvents(event.id, event.category);
+        }
+
+        function loadRelatedEvents(currentId, category) {
+            const container = document.getElementById('relatedEventsContainer');
+            if (!container || !window.eventManager) return;
+
+            const allEvents = window.eventManager.getAllEvents();
+            const related = allEvents
+                .filter(e => e.id !== currentId)
+                .slice(0, 3);
+
+            if (related.length > 0) {
+                container.innerHTML = related.map(e => `
+                    <div class="event-card">
+                        <div class="event-image-wrapper">
+                            <img src="${e.image_url}" alt="${e.title}" class="event-image" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'">
+                            <span class="event-badge-overlay">${e.category}</span>
+                        </div>
+                        <div class="event-content">
+                            <h3 class="event-title">${e.title}</h3>
+                            <div class="event-details">
+                                <div class="event-detail">
+                                    <span class="event-detail-icon">📅</span>
+                                    <span>${formatDisplayDate(e.date)}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <span class="event-detail-icon">📍</span>
+                                    <span>${e.venue}</span>
+                                </div>
+                            </div>
+                            <div class="event-card-actions">
+                                <a href="event-details.html?id=${e.id}" class="btn btn-outline" style="width: 100%;">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openDetailsRegisterModal() {
+            if (!currentEvent || !window.eventManager) return;
+
+            const currentStudent = window.eventManager.getCurrentStudent();
+            if (!currentStudent) {
+                sessionStorage.setItem('pendingEventId', currentEvent.id);
+                sessionStorage.setItem('pendingEventTitle', currentEvent.title);
+                window.location.href = `student-login.html?redirect=event-details.html?id=${currentEvent.id}&eventId=${currentEvent.id}`;
+                return;
+            }
+
+            document.getElementById('eventId').value = currentEvent.id;
+            document.getElementById('modalEventTitle').textContent = `Register for ${currentEvent.title}`;
+            document.getElementById('alertContainer').innerHTML = '';
+
+            // Prefill student session data
+            document.getElementById('studentName').value = currentStudent.name || '';
+            document.getElementById('email').value = currentStudent.email || '';
+            if (currentStudent.department) document.getElementById('department').value = currentStudent.department;
+            if (currentStudent.year) document.getElementById('year').value = currentStudent.year;
+            if (currentStudent.phone) document.getElementById('phone').value = currentStudent.phone;
+
+            document.getElementById('registrationModal').classList.add('active');
+        }
+
+        function closeRegistrationModal() {
+            document.getElementById('registrationModal').classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('registrationModal');
+            if (event.target === modal) {
+                closeRegistrationModal();
+            }
+        };
+
+        // Form Submit with Strict Login Guard
+        document.getElementById('registrationForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const currentStudent = window.eventManager ? window.eventManager.getCurrentStudent() : null;
+            if (!currentStudent) {
+                alert('You must be logged in as a student to register for events.');
+                window.location.href = 'student-login.html';
+                return;
+            }
+
+            const formData = {
+                event_id: parseInt(document.getElementById('eventId').value),
+                student_name: document.getElementById('studentName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                department: document.getElementById('department').value,
+                year: document.getElementById('year').value
+            };
+
+            try {
+                window.eventManager.createRegistration(formData);
+                document.getElementById('alertContainer').innerHTML = `
+                    <div class="alert alert-success">
+                        <span>✓</span>
+                        <span>Registration confirmed! See you at the event.</span>
+                    </div>
+                `;
+                if (typeof showToast === 'function') {
+                    showToast('Registration confirmed successfully!', 'success');
+                }
+                setTimeout(() => {
+                    closeRegistrationModal();
+                    loadEventDetails(currentEvent.id);
+                }, 1600);
+            } catch (error) {
+                document.getElementById('alertContainer').innerHTML = `
+                    <div class="alert alert-error">
+                        <span>✕</span>
+                        <span>${error.message || 'Registration failed.'}</span>
+                    </div>
+                `;
+            }
+        });
+
+        function shareEvent() {
+            if (navigator.share && currentEvent) {
+                navigator.share({
+                    title: currentEvent.title,
+                    text: `Check out ${currentEvent.title} on CampusConnect!`,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                if (typeof showToast === 'function') {
+                    showToast('Event link copied to clipboard!', 'success');
+                } else {
+                    alert('Event link copied to clipboard!');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

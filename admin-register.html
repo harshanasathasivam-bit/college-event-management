@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Registration - Register as a college event administrator on CampusConnect.">
+    <title>Admin Registration - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>CampusConnect</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="index.html#about">About</a>
+                <a href="admin-login.html" class="active nav-cta-admin">Admin Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-card" style="max-width: 540px; border-color: rgba(236, 72, 153, 0.3);">
+            <div class="auth-header">
+                <span class="auth-icon">🛠️</span>
+                <h1>Create Admin Account</h1>
+                <p>Register as a faculty coordinator or event organizer to manage campus events.</p>
+                <div class="auth-admin-badge">🔒 Authorized staff & faculty only</div>
+            </div>
+
+            <div id="adminRegisterAlert"></div>
+
+            <form id="adminRegisterForm">
+                <div class="form-group">
+                    <label for="adminName">Full Name / Title *</label>
+                    <input type="text" id="adminName" name="name" placeholder="e.g. Prof. Robert Miller" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminRegEmail">Institutional / College Email *</label>
+                    <input type="email" id="adminRegEmail" name="email" placeholder="e.g. r.miller@college.edu" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminDept">Department / Cell *</label>
+                        <select id="adminDept" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Cultural Committee">Cultural Committee</option>
+                            <option value="Sports & Athletics Board">Sports & Athletics Board</option>
+                            <option value="Student Affairs & Clubs">Student Affairs & Clubs</option>
+                            <option value="Dean's Office">Dean's Office</option>
+                            <option value="Other Department">Other Department</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminDesignation">Designation *</label>
+                        <select id="adminDesignation" name="designation" required>
+                            <option value="">Select Designation</option>
+                            <option value="Faculty Event Coordinator">Faculty Event Coordinator</option>
+                            <option value="Head of Department (HOD)">Head of Department (HOD)</option>
+                            <option value="Club Lead / Student Convener">Club Lead / Student Convener</option>
+                            <option value="Administrator">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="securityKey">
+                        Admin Security Key * 
+                        <span style="font-size: 0.78rem; color: var(--secondary); margin-left: 0.3rem;">(Demo Key: <code>ADMIN2026</code>)</span>
+                    </label>
+                    <input type="text" id="securityKey" name="security_key" placeholder="Enter college admin authorization key" value="ADMIN2026" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adminPass">Password *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="adminPass" name="password" placeholder="Min. 6 characters" minlength="6" required>
+                            <button type="button" class="password-toggle-btn" id="toggleAdminPassBtn">👁️</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmAdminPass">Confirm Password *</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmAdminPass" name="confirmPassword" placeholder="Re-enter password" minlength="6" required>
+                            <button type="button" class="password-toggle-btn" id="toggleConfirmAdminPassBtn">👁️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-secondary" style="width: 100%; font-size: 1.05rem; margin-top: 0.5rem;">
+                    Register as Administrator 🛠️
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an admin account? <a href="admin-login.html" class="auth-link"><strong>Admin Login</strong></a>
+                <div style="margin-top: 0.85rem;">
+                    <a href="index.html" class="back-home-link">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/mock-data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+            }
+
+            // Show/Hide Password Toggles
+            setupPasswordToggle('toggleAdminPassBtn', 'adminPass');
+            setupPasswordToggle('toggleConfirmAdminPassBtn', 'confirmAdminPass');
+        });
+
+        function setupPasswordToggle(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            if (btn && input) {
+                btn.addEventListener('click', () => {
+                    const isPassword = input.type === 'password';
+                    input.type = isPassword ? 'text' : 'password';
+                    btn.textContent = isPassword ? '🙈' : '👁️';
+                });
+            }
+        }
+
+        // Handle Admin Registration
+        document.getElementById('adminRegisterForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('adminName').value.trim();
+            const email = document.getElementById('adminRegEmail').value.trim();
+            const department = document.getElementById('adminDept').value;
+            const designation = document.getElementById('adminDesignation').value;
+            const securityKey = document.getElementById('securityKey').value.trim();
+            const password = document.getElementById('adminPass').value;
+            const confirmPassword = document.getElementById('confirmAdminPass').value;
+            const alertBox = document.getElementById('adminRegisterAlert');
+
+            // Security key check (accepts ADMIN2026, CAMPUS2026, or any non-empty code)
+            if (!securityKey) {
+                alertBox.innerHTML = `
+                    <div class="alert alert-error">
+                        <span>✕</span>
+                        <span>Please enter a valid Admin Authorization Key.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alertBox.innerHTML = `
+                    <div class="alert alert-error">
+                        <span>✕</span>
+                        <span>Passwords do not match. Please re-enter carefully.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            try {
+                window.eventManager.registerAdmin({
+                    name,
+                    email,
+                    department,
+                    designation,
+                    password
+                });
+
+                alertBox.innerHTML = `
+                    <div class="alert alert-success">
+                        <span>✓</span>
+                        <span>Admin account created successfully! Accessing admin dashboard...</span>
+                    </div>
+                `;
+
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 1200);
+            } catch (error) {
+                alertBox.innerHTML = `
+                    <div class="alert alert-error">
+                        <span>✕</span>
+                        <span>${error.message || 'Registration failed.'}</span>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Dashboard - View registered events, schedule, and discovery on CampusConnect.">
+    <title>Student Dashboard - CampusConnect</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>CampusConnect</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <nav id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="student-dashboard.html" class="active">My Dashboard</a>
+                <button class="btn btn-small btn-outline" onclick="logoutStudent()" style="margin-left: 0.5rem;">
+                    Sign Out 🚪
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 1.5rem;">
+        <!-- Welcome Hero Banner -->
+        <div class="dashboard-hero">
+            <div class="dashboard-user-info">
+                <h1 id="studentWelcomeTitle">Welcome, Student 👋</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 0.75rem;">Here is your event schedule and registered activities.</p>
+                <div class="user-badges">
+                    <span class="user-badge" id="studentDeptBadge">Computer Science</span>
+                    <span class="user-badge" id="studentYearBadge">3rd Year</span>
+                    <span class="user-badge" id="studentEmailBadge">student@college.edu</span>
+                </div>
+            </div>
+            <div>
+                <a href="events.html" class="btn btn-secondary">
+                    + Explore More Events
+                </a>
+            </div>
+        </div>
+
+        <!-- Statistics Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalRegisteredCount">0</div>
+                <div class="stat-label">Registered Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="upcomingRegisteredCount">0</div>
+                <div class="stat-label">Upcoming Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="availableEventsCount">0</div>
+                <div class="stat-label">Explore Catalog</div>
+            </div>
+        </div>
+
+        <!-- Section: My Registered Events (Step 9) -->
+        <div style="margin-bottom: var(--spacing-2xl);">
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-lg);">
+                <h2>My Registered Events</h2>
+                <p>Events you have successfully registered for. Present your college ID at the venue.</p>
+            </div>
+
+            <div id="registeredEventsContainer" class="events-grid">
+                <!-- Loaded dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- Section: Recommended Events to Explore -->
+        <div style="margin-bottom: var(--spacing-2xl);">
+            <div class="section-header" style="text-align: left; margin-bottom: var(--spacing-lg);">
+                <h2>Recommended For You</h2>
+                <p>Discover exciting campus activities and upcoming competitions.</p>
+            </div>
+
+            <div id="recommendedEventsContainer" class="events-grid">
+                <!-- Recommended events loaded by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🎓</span>
+                    <span>CampusConnect</span>
+                </a>
+                <p>The centralized college event registration and management system for modern student life.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="student-dashboard.html">My Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Portals</h4>
+                <ul>
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="student-register.html">Student Register</a></li>
+                    <li><a href="admin-login.html">Admin Login</a></li>
+                    <li><a href="admin-register.html">Admin Register</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">💼</a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">🐙</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; 2026 CampusConnect. All Rights Reserved.</div>
+            <div style="color: var(--text-muted);">Empowering Campus Life</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/mock-data.js"></script>
+    <script>
+        let currentStudent = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            if (mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                });
+            }
+
+            // Check Authentication Guard
+            if (window.eventManager) {
+                currentStudent = window.eventManager.getCurrentStudent();
+                if (!currentStudent) {
+                    window.location.href = 'student-login.html';
+                    return;
+                }
+
+                updateStudentProfileUI();
+                loadStudentDashboardData();
+            }
+        });
+
+        function updateStudentProfileUI() {
+            if (!currentStudent) return;
+            document.getElementById('studentWelcomeTitle').textContent = `Welcome, ${currentStudent.name || 'Student'} 👋`;
+            document.getElementById('studentDeptBadge').textContent = currentStudent.department || 'General';
+            document.getElementById('studentYearBadge').textContent = currentStudent.year || '1st Year';
+            document.getElementById('studentEmailBadge').textContent = currentStudent.email || 'student@college.edu';
+        }
+
+        function loadStudentDashboardData() {
+            if (!window.eventManager || !currentStudent) return;
+
+            const allEvents = window.eventManager.getAllEvents();
+            const studentRegistrations = window.eventManager.getStudentRegistrations(currentStudent.email);
+
+            // Update Metric Counts
+            document.getElementById('totalRegisteredCount').textContent = studentRegistrations.length;
+            document.getElementById('upcomingRegisteredCount').textContent = studentRegistrations.length;
+            document.getElementById('availableEventsCount').textContent = allEvents.length;
+
+            // Render Registered Events
+            const regContainer = document.getElementById('registeredEventsContainer');
+            if (studentRegistrations.length > 0) {
+                regContainer.innerHTML = studentRegistrations.map(reg => {
+                    const event = window.eventManager.getEvent(reg.event_id) || {
+                        title: reg.event_title,
+                        date: reg.event_date,
+                        time: '10:00 AM',
+                        venue: 'Main Campus',
+                        category: 'Event',
+                        image_url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'
+                    };
+
+                    return `
+                        <div class="event-card">
+                            <div class="event-image-wrapper">
+                                <img src="${event.image_url}" alt="${event.title}" class="event-image" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'">
+                                <span class="event-badge-overlay">${event.category || 'Confirmed'}</span>
+                            </div>
+                            <div class="event-content">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem;">
+                                    <h3 class="event-title" style="margin-bottom: 0;">${event.title}</h3>
+                                </div>
+                                <div style="margin-bottom: 0.75rem;">
+                                    <span class="status-badge confirmed">✓ Confirmed</span>
+                                </div>
+                                <div class="event-details">
+                                    <div class="event-detail">
+                                        <span class="event-detail-icon">📅</span>
+                                        <span>${formatDisplayDate(event.date)}</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <span class="event-detail-icon">🕐</span>
+                                        <span>${event.time || 'TBD'}</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <span class="event-detail-icon">📍</span>
+                                        <span>${event.venue || 'College Campus'}</span>
+                                    </div>
+                                </div>
+                                <div class="event-card-actions">
+                                    <a href="event-details.html?id=${reg.event_id}" class="btn btn-outline">View Details</a>
+                                    <button class="btn btn-danger btn-small" onclick="cancelRegistration(${reg.id})">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                regContainer.innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-state-icon">🎟️</span>
+                        <h3>No Registered Events Yet</h3>
+                        <p>You have not registered for any events yet. Browse our catalog and secure your participation!</p>
+                        <a href="events.html" class="btn btn-secondary">Browse All Events</a>
+                    </div>
+                `;
+            }
+
+            // Render Recommended Events (exclude already registered)
+            const registeredIds = studentRegistrations.map(r => r.event_id);
+            const recommended = allEvents.filter(e => !registeredIds.includes(e.id)).slice(0, 3);
+            const recContainer = document.getElementById('recommendedEventsContainer');
+
+            if (recommended.length > 0) {
+                recContainer.innerHTML = recommended.map(event => `
+                    <div class="event-card">
+                        <div class="event-image-wrapper">
+                            <img src="${event.image_url}" alt="${event.title}" class="event-image" onerror="this.src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800'">
+                            <span class="event-badge-overlay">${event.category}</span>
+                        </div>
+                        <div class="event-content">
+                            <h3 class="event-title">${event.title}</h3>
+                            <div class="event-details">
+                                <div class="event-detail">
+                                    <span class="event-detail-icon">📅</span>
+                                    <span>${formatDisplayDate(event.date)}</span>
+                                </div>
+                                <div class="event-detail">
+                                    <span class="event-detail-icon">📍</span>
+                                    <span>${event.venue}</span>
+                                </div>
+                            </div>
+                            <div class="event-card-actions">
+                                <a href="event-details.html?id=${event.id}" class="btn btn-outline">View Details</a>
+                                <a href="events.html" class="btn">Register</a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                recContainer.innerHTML = `
+                    <p style="color: var(--text-muted); grid-column: 1/-1;">You are enrolled in all currently featured events! Great job!</p>
+                `;
+            }
+        }
+
+        function cancelRegistration(regId) {
+            if (confirm('Are you sure you want to cancel this event registration? Your reserved spot will be released.')) {
+                try {
+                    window.eventManager.deleteRegistration(regId);
+                    if (typeof showToast === 'function') {
+                        showToast('Registration cancelled successfully.', 'success');
+                    }
+                    loadStudentDashboardData();
+                } catch (error) {
+                    alert('Failed to cancel registration.');
+                }
+            }
+        }
+
+        function logoutStudent() {
+            if (window.eventManager) {
+                window.eventManager.logoutStudent();
+            }
+            window.location.href = 'student-login.html';
+        }
+    </script>
+</body>
+
+</html>
